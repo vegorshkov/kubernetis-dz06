@@ -1,0 +1,23 @@
+#  это конфигурация  nginx  для нормального отображения кодировки
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name localhost;
+        root /usr/share/nginx/html;
+        index index.html;
+        
+        charset utf-8;
+        
+        types {
+            text/html html htm;
+        }
+        
+        location / {
+            try_files $uri $uri/ =404;
+        }
+    }
